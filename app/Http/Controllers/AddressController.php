@@ -19,13 +19,16 @@ class AddressController extends Controller
 
     public function show(Address $address)
     {
-        return response()->json(['message'=>'Address shown','data'=>$address],200);
-    }
-    public function show_user(Address $address) {
-        return response()->json(['message'=>'User shown','data'=>$address->user],200);
+        return response()->json(['message' => 'Address shown', 'data' => $address], 200);
     }
 
-    public function store(Request $request) {
+    public function show_user(Address $address)
+    {
+        return response()->json(['message' => 'User shown', 'data' => $address->user], 200);
+    }
+
+    public function store(Request $request)
+    {
         $emailValidator = $this->validateEmail();
         $addressValidator = $this->validateAddress();
 
@@ -50,14 +53,16 @@ class AddressController extends Controller
         return response()->json(['message' => 'Failed', 'data' => null], 400);
     }
 
-    public function validateAddress() {
+    public function validateAddress()
+    {
         return Validator::make(request()->all(), [
             'country' => 'required|string|min:1|max:25',
             'zipcode' => 'required|string|min:5|max:6'
         ]);
     }
 
-    public function validateEmail() {
+    public function validateEmail()
+    {
         return Validator::make(request()->all(), [
             'email' => 'required|email|max:255'
         ]);

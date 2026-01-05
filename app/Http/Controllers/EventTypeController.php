@@ -8,16 +8,20 @@ use Illuminate\Support\Facades\Validator;
 
 class EventTypeController extends Controller
 {
-    public function index() {
+    public function index()
+    {
         $eventTypes = EventType::all();
-        return response()->json(['data' => $eventTypes],200);
+        return response()->json(['data' => $eventTypes], 200);
     }
-    public function listEvents(EventType $type) {
+
+    public function listEvents(EventType $type)
+    {
         $events = $type->events;
         return response()->json(['message' => null, 'data' => $events], 200);
     }
 
-    public function show(string $id) {
+    public function show(string $id)
+    {
         $eventType = EventType::find($id);
         if (!$eventType) {
             return response()->json(['message' => 'Event type does not exist', 'data' => null], 400);
@@ -25,7 +29,8 @@ class EventTypeController extends Controller
         return response()->json(['message' => 'null', 'data' => $eventType]);
     }
 
-    public function store(Request $request) {
+    public function store(Request $request)
+    {
         $validator = Validator::make($request->all(), [
             'description' => ['required', 'string', 'min:1', 'max:255'],
         ]);

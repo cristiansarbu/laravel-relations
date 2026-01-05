@@ -31,7 +31,8 @@ class EventController extends Controller
         }
     }
 
-    public function listUsers(Event $event) {
+    public function listUsers(Event $event)
+    {
         $users = $event->users;
         return response()->json(['message' => null, 'data' => $users], 200);
     }
@@ -63,7 +64,8 @@ class EventController extends Controller
 
     }
 
-    public function validateEvent(Request $request) {
+    public function validateEvent(Request $request)
+    {
         return Validator::make($request->all(), [
             'event_name' => ['required', 'string', 'min:1', 'max:255'],
             'event_detail' => ['string', 'min:1', 'max:255'],
